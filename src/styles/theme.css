@@ -1,0 +1,245 @@
+/* Shabda Mitra - Design System: Manuscript Modernism */
+/* Ancient Sanskrit palm-leaf manuscripts meet contemporary minimalism */
+
+/* =============================================================================
+   CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+   ============================================================================= */
+
+:root {
+  /* ===== Primary Colors ===== */
+  --bg-manuscript: #F5F1E8;      /* Warm cream (paper) */
+  --bg-parchment: #E8E0D5;       /* Darker parchment */
+  --bg-elevated: #FFFFFF;        /* Elevated surfaces */
+  --text-ink: #2C3E50;           /* Deep blue-gray (ink) */
+  --text-accent: #4A5D7F;        /* Indigo */
+  --text-muted: #6B7280;         /* Muted gray */
+
+  /* ===== Game Feedback Colors ===== */
+  --correct: #B8860B;            /* Dark goldenrod */
+  --present: #CD853F;            /* Peru/amber */
+  --absent: #8B8B83;             /* Warm gray */
+  --success: #2E7D32;            /* Sanskrit green */
+  --error: #C62828;              /* Sanskrit red */
+  --warning: #F57C00;            /* Orange */
+  --info: #1976D2;               /* Blue */
+
+  /* ===== Accent Colors ===== */
+  --gold-highlight: #DAA520;     /* Goldenrod */
+  --border-ornament: #9C8B7A;    /* Antique bronze */
+  --shadow-subtle: rgba(44, 62, 80, 0.08);
+  --shadow-medium: rgba(44, 62, 80, 0.12);
+  --shadow-strong: rgba(44, 62, 80, 0.16);
+
+  /* ===== Typography ===== */
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-devanagari: 'Noto Sans Devanagari', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* ===== Font Sizes ===== */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-4xl: 2.25rem;     /* 36px */
+  --text-5xl: 3rem;        /* 48px */
+
+  /* ===== Font Weights ===== */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* ===== Spacing Scale ===== */
+  --spacing-0: 0;
+  --spacing-1: 0.25rem;    /* 4px */
+  --spacing-2: 0.5rem;     /* 8px */
+  --spacing-3: 0.75rem;    /* 12px */
+  --spacing-4: 1rem;       /* 16px */
+  --spacing-5: 1.25rem;    /* 20px */
+  --spacing-6: 1.5rem;     /* 24px */
+  --spacing-8: 2rem;       /* 32px */
+  --spacing-10: 2.5rem;    /* 40px */
+  --spacing-12: 3rem;      /* 48px */
+  --spacing-16: 4rem;      /* 64px */
+  --spacing-20: 5rem;      /* 80px */
+
+  /* ===== Border Radius ===== */
+  --radius-sm: 0.25rem;    /* 4px */
+  --radius-md: 0.5rem;     /* 8px */
+  --radius-lg: 0.75rem;    /* 12px */
+  --radius-xl: 1rem;       /* 16px */
+  --radius-full: 9999px;   /* Fully rounded */
+
+  /* ===== Transitions ===== */
+  --transition-fast: 150ms ease-in-out;
+  --transition-base: 300ms ease-in-out;
+  --transition-slow: 500ms ease-in-out;
+
+  /* ===== Z-Index Scale ===== */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+
+  /* ===== Component Specific ===== */
+  --tile-size: 60px;
+  --tile-gap: 0.5rem;
+  --tile-border-width: 2px;
+  --input-height: 2.75rem;
+  --button-height: 2.5rem;
+  --header-height: 4rem;
+  --sidebar-width: 16rem;
+}
+
+/* =============================================================================
+   DARK MODE SUPPORT (Future)
+   ============================================================================= */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-manuscript: #1A1A1A;
+    --bg-parchment: #2D2D2D;
+    --bg-elevated: #333333;
+    --text-ink: #E8E0D5;
+    --text-accent: #9DB4D4;
+    --text-muted: #9CA3AF;
+    --shadow-subtle: rgba(0, 0, 0, 0.2);
+    --shadow-medium: rgba(0, 0, 0, 0.3);
+    --shadow-strong: rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* =============================================================================
+   GLOBAL RESETS & BASE STYLES
+   ============================================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
+  line-height: 1.6;
+  color: var(--text-ink);
+  background-color: var(--bg-manuscript);
+  overflow-x: hidden;
+}
+
+/* =============================================================================
+   TYPOGRAPHY
+   ============================================================================= */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--font-bold);
+  line-height: 1.2;
+  color: var(--text-ink);
+}
+
+h1 { font-size: var(--text-4xl); }
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-2xl); }
+h4 { font-size: var(--text-xl); }
+h5 { font-size: var(--text-lg); }
+h6 { font-size: var(--text-base); }
+
+p {
+  margin-bottom: var(--spacing-4);
+}
+
+a {
+  color: var(--text-accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--gold-highlight);
+}
+
+.devanagari {
+  font-family: var(--font-devanagari);
+  font-size: 1.2em;
+  line-height: 1.8;
+}
+
+/* =============================================================================
+   UTILITY CLASSES
+   ============================================================================= */
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-4);
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.font-display { font-family: var(--font-display); }
+.font-body { font-family: var(--font-body); }
+.font-mono { font-family: var(--font-mono); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* =============================================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================================= */
+
+/* Mobile-first approach - styles above apply to mobile */
+
+/* Tablet: 768px and up */
+@media (min-width: 768px) {
+  :root {
+    --tile-size: 70px;
+  }
+}
+
+/* Desktop: 1024px and up */
+@media (min-width: 1024px) {
+  :root {
+    --tile-size: 80px;
+  }
+
+  html {
+    font-size: 18px;
+  }
+}
+
+/* Large Desktop: 1440px and up */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1440px;
+  }
+}

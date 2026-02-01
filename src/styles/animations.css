@@ -1,0 +1,448 @@
+/* Shabda Mitra - Animation Library */
+/* All animations extracted from PRD */
+
+/* =============================================================================
+   TILE ANIMATIONS (Rupaksham Game)
+   ============================================================================= */
+
+/* Tile Flip Animation */
+@keyframes flip {
+  0% {
+    transform: rotateX(0deg) scale(1);
+  }
+  50% {
+    transform: rotateX(90deg) scale(1.05);
+  }
+  100% {
+    transform: rotateX(0deg) scale(1);
+  }
+}
+
+.tile-flip {
+  animation: flip 0.4s ease-in-out;
+}
+
+/* Tile Pop (when letter is entered) */
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tile-pop {
+  animation: pop 0.1s ease-in-out;
+}
+
+/* =============================================================================
+   SHAKE ANIMATION (Invalid Input)
+   ============================================================================= */
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-10px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(10px);
+  }
+}
+
+.shake {
+  animation: shake 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* =============================================================================
+   PULSE ANIMATION (Hint Button, Notifications)
+   ============================================================================= */
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.pulse-once {
+  animation: pulse 0.6s ease-in-out;
+}
+
+/* =============================================================================
+   FADE ANIMATIONS (Page Transitions, Modals)
+   ============================================================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.fade-out {
+  animation: fadeOut 0.3s ease-in-out;
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.fade-in-down {
+  animation: fadeInDown 0.4s ease-out;
+}
+
+/* =============================================================================
+   SLIDE ANIMATIONS (Sidebar, Drawers)
+   ============================================================================= */
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.3s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.3s ease-out;
+}
+
+.slide-out-left {
+  animation: slideOutLeft 0.3s ease-in;
+}
+
+.slide-out-right {
+  animation: slideOutRight 0.3s ease-in;
+}
+
+/* =============================================================================
+   BOUNCE ANIMATION (Success States)
+   ============================================================================= */
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-20px);
+  }
+  60% {
+    transform: translateY(-10px);
+  }
+}
+
+.bounce {
+  animation: bounce 1s ease-in-out;
+}
+
+/* =============================================================================
+   SPIN ANIMATION (Loading Indicators)
+   ============================================================================= */
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+.spin-slow {
+  animation: spin 2s linear infinite;
+}
+
+.spin-fast {
+  animation: spin 0.5s linear infinite;
+}
+
+/* =============================================================================
+   GLOW ANIMATION (Active Elements, Highlights)
+   ============================================================================= */
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--gold-highlight),
+                0 0 10px var(--gold-highlight);
+  }
+  50% {
+    box-shadow: 0 0 10px var(--gold-highlight),
+                0 0 20px var(--gold-highlight),
+                0 0 30px var(--gold-highlight);
+  }
+}
+
+.glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* =============================================================================
+   CONFETTI ANIMATION (Game Win)
+   ============================================================================= */
+
+@keyframes confetti {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.confetti {
+  animation: confetti 3s ease-out forwards;
+}
+
+/* =============================================================================
+   TYPING INDICATOR (Multiplayer)
+   ============================================================================= */
+
+@keyframes typing {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-10px);
+  }
+}
+
+.typing-dot {
+  animation: typing 1.4s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* =============================================================================
+   PROGRESS BAR ANIMATION (LLM Loading)
+   ============================================================================= */
+
+@keyframes progressIndeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+.progress-indeterminate::before {
+  content: '';
+  position: absolute;
+  height: 100%;
+  width: 25%;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--gold-highlight),
+    transparent
+  );
+  animation: progressIndeterminate 1.5s ease-in-out infinite;
+}
+
+/* =============================================================================
+   TILE COLOR REVEAL (Rupaksham)
+   ============================================================================= */
+
+@keyframes revealCorrect {
+  0% {
+    background-color: transparent;
+    border-color: var(--border-ornament);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    background-color: var(--correct);
+    border-color: var(--correct);
+    color: white;
+    transform: scale(1);
+  }
+}
+
+@keyframes revealPresent {
+  0% {
+    background-color: transparent;
+    border-color: var(--border-ornament);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    background-color: var(--present);
+    border-color: var(--present);
+    color: white;
+    transform: scale(1);
+  }
+}
+
+@keyframes revealAbsent {
+  0% {
+    background-color: transparent;
+    border-color: var(--border-ornament);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    background-color: var(--absent);
+    border-color: var(--absent);
+    color: white;
+    transform: scale(1);
+  }
+}
+
+.reveal-correct {
+  animation: revealCorrect 0.5s ease-out forwards;
+}
+
+.reveal-present {
+  animation: revealPresent 0.5s ease-out forwards;
+}
+
+.reveal-absent {
+  animation: revealAbsent 0.5s ease-out forwards;
+}
+
+/* Add staggered delay for sequential reveals */
+.reveal-delay-1 { animation-delay: 0.1s; }
+.reveal-delay-2 { animation-delay: 0.2s; }
+.reveal-delay-3 { animation-delay: 0.3s; }
+.reveal-delay-4 { animation-delay: 0.4s; }
+.reveal-delay-5 { animation-delay: 0.5s; }
+
+/* =============================================================================
+   ACCESSIBILITY & MOTION PREFERENCES
+   ============================================================================= */
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =============================================================================
+   UTILITY CLASSES FOR ANIMATION CONTROL
+   ============================================================================= */
+
+.animate-slow {
+  animation-duration: 0.8s !important;
+}
+
+.animate-normal {
+  animation-duration: 0.4s !important;
+}
+
+.animate-fast {
+  animation-duration: 0.2s !important;
+}
+
+.animate-instant {
+  animation-duration: 0s !important;
+}
+
+.animation-paused {
+  animation-play-state: paused !important;
+}
+
+.animation-running {
+  animation-play-state: running !important;
+}
